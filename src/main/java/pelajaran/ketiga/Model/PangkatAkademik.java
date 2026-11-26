@@ -1,10 +1,10 @@
 package pelajaran.ketiga.Model;
 
-public class Pangkat_Akademik {
+public class PangkatAkademik {
     private int id_pangkat;
     private String nama_pangkat;
 
-    public Pangkat_Akademik(int pangkat, String nama_pangkat) {
+    public PangkatAkademik(int pangkat, String nama_pangkat) {
         setIdPangkat(id_pangkat);
         setNamaPangkat(nama_pangkat);
     }

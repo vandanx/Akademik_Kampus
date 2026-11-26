@@ -2,14 +2,14 @@ package pelajaran.ketiga.Model;
 
 import java.time.Year;
 
-public class Pengampu_Matakuliah {
+public class PengampuMatakuliah {
     private int id_pengampu;
     private Dosen dosen;
     private Matakuliah matakuliah;
     private Year tahun_akademik;
     private int semester_akademik;
 
-    public Pengampu_Matakuliah(int id_pengampu, Dosen dosen, Matakuliah matakuliah,
+    public PengampuMatakuliah(int id_pengampu, Dosen dosen, Matakuliah matakuliah,
             Year tahun_akademik, int semester_akademik) {
         setIdPengampu(id_pengampu);
         setDosen(dosen);

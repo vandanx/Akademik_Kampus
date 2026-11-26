@@ -1,10 +1,10 @@
 package pelajaran.ketiga.Model;
 
-public class Kategori_Matakuliah {
+public class KategoriMatakuliah {
     private int id_kategori;
     private String nama_kategori;
 
-    public Kategori_Matakuliah(int id_kategori, String nama_kategori) {
+    public KategoriMatakuliah(int id_kategori, String nama_kategori) {
         setIdKategori(id_kategori);
         setNamaKategori(nama_kategori);
     }

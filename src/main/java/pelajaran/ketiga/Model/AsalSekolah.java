@@ -1,13 +1,13 @@
 package pelajaran.ketiga.Model;
 
-public class Asal_Sekolah {
+public class AsalSekolah {
     private int id_sekolah;
     private String npsn;
     private String nama_sekolah;
     private String jenis_sekolah;
     private Kecamatan kecamatan;
 
-    public Asal_Sekolah(int id_sekolah, String npsn, String nama_sekolah, String jenis_sekolah, Kecamatan kecamatan) {
+    public AsalSekolah(int id_sekolah, String npsn, String nama_sekolah, String jenis_sekolah, Kecamatan kecamatan) {
         setIdSekolah(id_sekolah);
         setNpsn(npsn);
         setNamaSekolah(nama_sekolah);

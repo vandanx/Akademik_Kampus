@@ -7,7 +7,7 @@ public class Nilai {
     private int id_nilai;
     private Mahasiswa mahasiswa;
     private Matakuliah matakuliah;
-    private Pengampu_Matakuliah pengampu_matakuliah;
+    private PengampuMatakuliah pengampu_matakuliah;
     private Year tahun_akademik;
     private int semester_akademik;
     private BigDecimal nilai_tugas;
@@ -17,7 +17,7 @@ public class Nilai {
     private char nilai_huruf;
     private BigDecimal bobot;
 
-    public Nilai(int id_nilai, Mahasiswa mahasiswa, Matakuliah matakuliah, Pengampu_Matakuliah pengampu_matakuliah,
+    public Nilai(int id_nilai, Mahasiswa mahasiswa, Matakuliah matakuliah, PengampuMatakuliah pengampu_matakuliah,
             Year tahun_akademik, int semester_akademik, BigDecimal nilai_tugas, BigDecimal nilai_uts,
             BigDecimal nilai_uas, BigDecimal nilai_angka, char nilai_huruf, BigDecimal bobot) {
 
@@ -35,7 +35,7 @@ public class Nilai {
         return matakuliah;
     }
 
-    public Pengampu_Matakuliah getPengampuMatakuliah() {
+    public PengampuMatakuliah getPengampuMatakuliah() {
         return pengampu_matakuliah;
     }
 
@@ -95,7 +95,7 @@ public class Nilai {
         this.matakuliah = matakuliah;
     }
 
-    public void setPengampuMatakuliah(Pengampu_Matakuliah pengampu_matakuliah) {
+    public void setPengampuMatakuliah(PengampuMatakuliah pengampu_matakuliah) {
         if (pengampu_matakuliah == null) {
             throw new IllegalArgumentException("Pengampu Matakuliah Tidak Boleh Kosong!");
         }

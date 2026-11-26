@@ -1,10 +1,10 @@
 package pelajaran.ketiga.Model;
 
-public class Bidang_Ilmu {
+public class BidangIlmu {
     private int id_bidang;
     private String nama_bidang;
 
-    public Bidang_Ilmu(int id_bidang, String nama_bidang) {
+    public BidangIlmu(int id_bidang, String nama_bidang) {
         setIdBidang(id_bidang);
         setNamaBidang(nama_bidang);
     }

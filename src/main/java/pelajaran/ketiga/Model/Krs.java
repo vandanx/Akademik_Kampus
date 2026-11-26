@@ -3,9 +3,9 @@ package pelajaran.ketiga.Model;
 public class Krs {
     private int id_krs;
     private Mahasiswa mahasiswa;
-    private Pengampu_Matakuliah pengampu_matakuliah;
+    private PengampuMatakuliah pengampu_matakuliah;
 
-    public Krs(int id_krs, Mahasiswa mahasiswa, Pengampu_Matakuliah pengampu_matakuliah) {
+    public Krs(int id_krs, Mahasiswa mahasiswa, PengampuMatakuliah pengampu_matakuliah) {
 
     }
 
@@ -17,7 +17,7 @@ public class Krs {
         return mahasiswa;
     }
 
-    public Pengampu_Matakuliah getPengampuMatakuliah() {
+    public PengampuMatakuliah getPengampuMatakuliah() {
         return pengampu_matakuliah;
     }
 
@@ -37,7 +37,7 @@ public class Krs {
         this.mahasiswa = mahasiswa;
     }
 
-    public void setPengampuMatakuliah(Pengampu_Matakuliah pengampu_matakuliah) {
+    public void setPengampuMatakuliah(PengampuMatakuliah pengampu_matakuliah) {
         if (pengampu_matakuliah == null) {
             throw new IllegalArgumentException("Pengampu Matakuliah Tidak Boleh Kosong!");
         }

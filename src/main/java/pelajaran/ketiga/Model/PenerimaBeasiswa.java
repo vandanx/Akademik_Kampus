@@ -3,7 +3,7 @@ package pelajaran.ketiga.Model;
 import java.math.BigDecimal;
 import java.time.Year;
 
-public class Penerima_Beasiswa {
+public class PenerimaBeasiswa {
     private int id_penerima;
     private Mahasiswa mahasiswa;
     private Beasiswa beasiswa;
@@ -11,7 +11,7 @@ public class Penerima_Beasiswa {
     private BigDecimal nominal;
     private String status;
 
-    public Penerima_Beasiswa(int id_penerima, Mahasiswa mahasiswa, Beasiswa beasiswa, Year tahun_terima,
+    public PenerimaBeasiswa(int id_penerima, Mahasiswa mahasiswa, Beasiswa beasiswa, Year tahun_terima,
             BigDecimal nominal, String status) {
         setIdPenerima(id_penerima);
         setMahasiswa(mahasiswa);

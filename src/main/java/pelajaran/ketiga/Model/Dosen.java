@@ -12,13 +12,13 @@ public class Dosen {
     private String no_hp;
     private String email;
     private Jurusan jurusan;
-    private Bidang_Ilmu bidang_Ilmu;
-    private Pangkat_Akademik pangkat_akademik;
+    private BidangIlmu bidang_Ilmu;
+    private PangkatAkademik pangkat_akademik;
     private Golongan golongan;
 
     public Dosen(String nidn, String nama_dosen, char jenis_kelamin, String tempat_lahir,
             LocalDate tanggal_lahir, String alamat, String no_hp, String email, Jurusan jurusan,
-            Bidang_Ilmu bidang_ilmu, Pangkat_Akademik pangkat_akademik, Golongan golongan) {
+            BidangIlmu bidang_ilmu, PangkatAkademik pangkat_akademik, Golongan golongan) {
         setNidn(nidn);
         setNamaDosen(nama_dosen);
         setJenisKelamin(jenis_kelamin);
@@ -68,11 +68,11 @@ public class Dosen {
         return jurusan;
     }
 
-    public Bidang_Ilmu getBidangIlmu() {
+    public BidangIlmu getBidangIlmu() {
         return bidang_Ilmu;
     }
 
-    public Pangkat_Akademik getPangkatAkademik() {
+    public PangkatAkademik getPangkatAkademik() {
         return pangkat_akademik;
     }
 
@@ -178,7 +178,7 @@ public class Dosen {
         this.jurusan = jurusan;
     }
 
-    public void setBidang(Bidang_Ilmu bidang_ilmu) {
+    public void setBidang(BidangIlmu bidang_ilmu) {
         if (bidang_ilmu == null) {
             throw new IllegalArgumentException("Bidang Ilmu Tidak Boleh Kosong!");
         }
@@ -186,7 +186,7 @@ public class Dosen {
         this.bidang_Ilmu = bidang_ilmu;
     }
 
-    public void setPangkatAkademik(Pangkat_Akademik pangkat_akademik) {
+    public void setPangkatAkademik(PangkatAkademik pangkat_akademik) {
         if (pangkat_akademik == null) {
             throw new IllegalArgumentException("Pangkat Akademik Tidak Boleh Kosong!");
         }

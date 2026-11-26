@@ -12,7 +12,7 @@ public class Mahasiswa {
     private String alamat;
     private Kecamatan kecamatan;
     private Jurusan jurusan;
-    private Asal_Sekolah asal_sekolah;
+    private AsalSekolah asal_sekolah;
     private Year tahun_masuk;
     private String status_mahasiswa;
     private String no_hp;
@@ -20,7 +20,7 @@ public class Mahasiswa {
 
     public Mahasiswa(String nim, String nama_mahasiswa, char jenis_kelamin, String tempat_lahir,
             LocalDate tanggal_lahir, String alamat, Kecamatan kecamatan, Jurusan jurusan,
-            Asal_Sekolah asal_Sekolah, Year tahun_masuk, String status_mahasiswa, String no_hp,
+            AsalSekolah asal_Sekolah, Year tahun_masuk, String status_mahasiswa, String no_hp,
             String email) {
         setNim(nim);
         setNamaMahasiswa(nama_mahasiswa);
@@ -69,7 +69,7 @@ public class Mahasiswa {
         return jurusan;
     }
 
-    public Asal_Sekolah getAsalSekolag() {
+    public AsalSekolah getAsalSekolag() {
         return asal_sekolah;
     }
 
@@ -164,7 +164,7 @@ public class Mahasiswa {
         this.jurusan = jurusan;
     }
 
-    public void setAsalSekolag(Asal_Sekolah asal_Sekolah) {
+    public void setAsalSekolag(AsalSekolah asal_Sekolah) {
         if (asal_Sekolah == null) {
             throw new IllegalArgumentException("Asal Sekolah Tidak Boleh Kosong!");
         }

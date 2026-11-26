@@ -5,11 +5,11 @@ public class Matakuliah {
     private String nama_mk;
     private int sks;
     private int semester;
-    Kategori_Matakuliah kategori_Matakuliah;
+    KategoriMatakuliah kategori_Matakuliah;
     Kurikulum kurikulum;
 
     public Matakuliah(String kode_mk, String nama_mk, int sks, int semester,
-            Kategori_Matakuliah kategori_Matakuliah, Kurikulum kurikulum) {
+            KategoriMatakuliah kategori_Matakuliah, Kurikulum kurikulum) {
         setKodeMk(kode_mk);
         setNamaMk(nama_mk);
         setSks(sks);
@@ -34,7 +34,7 @@ public class Matakuliah {
         return semester;
     }
 
-    public Kategori_Matakuliah getkategoriMatakuliah() {
+    public KategoriMatakuliah getkategoriMatakuliah() {
         return kategori_Matakuliah;
     }
 
@@ -74,7 +74,7 @@ public class Matakuliah {
         this.semester = semester;
     }
 
-    public void setKategoriMatakuliah(Kategori_Matakuliah kategori_Matakuliah) {
+    public void setKategoriMatakuliah(KategoriMatakuliah kategori_Matakuliah) {
         if (kategori_Matakuliah == null) {
             throw new IllegalArgumentException("Kategori Matakuliah Tidak Boleh Kosong!");
         }
