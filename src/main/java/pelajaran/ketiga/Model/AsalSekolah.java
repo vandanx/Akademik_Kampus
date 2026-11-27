@@ -64,7 +64,7 @@ public class AsalSekolah {
     }
 
     public void setJenisSekolah(String jenis_sekolah) {
-        if (jenis_sekolah == null || nama_sekolah.isBlank()) {
+        if (jenis_sekolah == null || jenis_sekolah.isBlank()) {
             throw new IllegalArgumentException("Jenis Sekolah Tidak Boleh Kosong!");
         }
 
