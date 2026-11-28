@@ -1,20 +1,20 @@
 package pelajaran.ketiga.Model;
 
 public class    Jurusan {
-    private int id;
+    private int id_jurusan;
     private String kode_jurusan;
     private String nama_jurusan;
     private String jejang;
 
-    public Jurusan(int id, String kode_jurusan, String nama_jurusan, String jejang) {
-        setId(id);
+    public Jurusan(int id_jurusan, String kode_jurusan, String nama_jurusan, String jejang) {
+        setIdJurusan(id_jurusan);
         setKodeJurusan(kode_jurusan);
         setNamaJurusan(nama_jurusan);
         setJejang(jejang);
     }
 
-    public int getId() {
-        return id;
+    public int getIdJurusan() {
+        return id_jurusan;
     }
 
     public String getKodeJurusan() {
@@ -29,11 +29,11 @@ public class    Jurusan {
         return jejang;
     }
 
-    public void setId(int id) {
-        if (id < 0) {
+    public void setIdJurusan(int id_jurusan) {
+        if (id_jurusan < 0) {
             throw new IllegalArgumentException("Id Tidak Boleh Negatif!");
         }
-        this.id = id;
+        this.id_jurusan = id_jurusan;
     }
 
     public void setKodeJurusan(String kode_jurusan) {
