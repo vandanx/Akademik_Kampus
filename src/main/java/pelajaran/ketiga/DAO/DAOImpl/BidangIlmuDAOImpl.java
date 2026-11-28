@@ -61,8 +61,8 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         String sql = "DELETE FROM bidang_ilmu WHERE id_bidang = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-                    ps.setInt(1, id_bidang);
-                    ps.executeUpdate();
+            ps.setInt(1, id_bidang);
+            ps.executeUpdate();
         }
     }
 
