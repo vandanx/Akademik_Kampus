@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BidangIlmuDAOImpl implements BidangIlmuDAO {
+    @Override
     public void insert(BidangIlmu b) throws SQLException {
         String sql = "INSERT INTO bidang_ilmu (nama_bidang) VALUES (?)";
 
@@ -18,6 +19,7 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         }
     }
 
+    @Override
     public List<BidangIlmu> findAll() throws SQLException {
         String sql = "SELECT id_bidang, nama_bidang FROM bidang_ilmu ORDER BY id_bidang";
         List<BidangIlmu> isiData = new ArrayList<>();
@@ -33,6 +35,7 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         return isiData;
     }
 
+    @Override
     public BidangIlmu findById(int id_bidang) throws SQLException {
         String sql = "SELECT id_bidang, nama_bidang FROM bidang_ilmu WHERE id_bidang = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -47,6 +50,7 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         return null;
     }
 
+    @Override
     public void update(BidangIlmu b) throws SQLException {
         String sql = "UPDATE bidang_ilmu SET nama_bidang = ? WHERE id_bidang = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -57,6 +61,7 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         }
     }
 
+    @Override
     public void delete(int id_bidang) throws SQLException {
         String sql = "DELETE FROM bidang_ilmu WHERE id_bidang = ?";
         try (Connection conn = DatabaseConnection.getConnection();

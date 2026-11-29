@@ -1,0 +1,78 @@
+package pelajaran.ketiga.DAO.DAOImpl;
+
+import pelajaran.ketiga.DAO.PangkatAkademikDAO;
+import pelajaran.ketiga.Database.DatabaseConnection;
+import pelajaran.ketiga.Model.PangkatAkademik;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
+    @Override
+    public void insert(PangkatAkademik pk) throws SQLException {
+        String sql = "INSERT INTO pangkat_akademik (nama_pangkat) VALUES (?)";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, pk.getNamaPangkat());
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public List<PangkatAkademik> findAll() throws SQLException {
+        String sql = "SELECT id_pangkat, nama_pangkat FROM pangkat_akademik ORDER BY id_pangkat";
+        List<PangkatAkademik> isiData = new ArrayList<>();
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                isiData.add(buatPangkatAkademik(rs));
+            }
+        }
+        return isiData;
+    }
+
+    @Override
+    public PangkatAkademik findById(int id_pongkat) throws SQLException {
+        String sql = "SELECT id_pangkat, nama_pangkat FROM pangkat_akademik WHERE id_pangkat = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_pongkat);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return buatPangkatAkademik(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void update(PangkatAkademik pk) throws SQLException {
+        String sql = "UPDATE pangkat_akademik SET nama_bidang = ? WHERE id_pangkat = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, pk.getNamaPangkat());
+            ps.setInt(2, pk.getIdPangkat());
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void delete(int id_pangkat) throws SQLException {
+        String sql = "DELETE FROM pangkat_akademik WHERE id_pangkat = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_pangkat);
+            ps.executeUpdate();
+        }
+    }
+
+    private PangkatAkademik buatPangkatAkademik(ResultSet rs) throws SQLException {
+        return new PangkatAkademik(
+                rs.getInt("id_pangkat"),
+                rs.getString("nama_pangkat"));
+    }
+}

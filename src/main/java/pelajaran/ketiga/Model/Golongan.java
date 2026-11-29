@@ -40,6 +40,6 @@ public class Golongan {
     }
 
     public void setKeterangan(String keterangan) {
-        this.keterangan = keterangan.trim();
+        this.keterangan = (keterangan == null) ? null : keterangan.trim();
     }
 }
