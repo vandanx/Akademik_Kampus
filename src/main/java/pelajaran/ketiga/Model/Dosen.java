@@ -36,7 +36,7 @@ public class Dosen {
         return nidn;
     }
 
-    public String getNamaDonsen() {
+    public String getNamaDosen() {
         return nama_dosen;
     }
 

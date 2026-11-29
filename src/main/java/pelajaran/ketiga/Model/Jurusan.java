@@ -10,7 +10,7 @@ public class    Jurusan {
         setIdJurusan(id_jurusan);
         setKodeJurusan(kode_jurusan);
         setNamaJurusan(nama_jurusan);
-        setJejang(jejang);
+        setJenjang(jejang);
     }
 
     public int getIdJurusan() {
@@ -25,7 +25,7 @@ public class    Jurusan {
         return nama_jurusan;
     }
 
-    public String getJejang() {
+    public String getJenjang() {
         return jejang;
     }
 
@@ -52,7 +52,7 @@ public class    Jurusan {
         this.nama_jurusan = nama_jurusan.trim();
     }
 
-    public void setJejang(String jejang) {
+    public void setJenjang(String jejang) {
         if (jejang == null || jejang.isBlank()) {
             throw new IllegalArgumentException("Jejang Tidak Boleh Kosong!");
         }

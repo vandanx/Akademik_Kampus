@@ -7,7 +7,7 @@ public class Kecamatan {
     private String provinsi;
 
     public Kecamatan(int id_kecamatan, String nama_kecamatan, String kabupaten_kota, String provinsi) {
-        setIdKecamtan(id_kecamatan);
+        setIdKecamatan(id_kecamatan);
         setNamaKecamatan(nama_kecamatan);
         setKabupatenKota(kabupaten_kota);
         setProvinsi(provinsi);
@@ -29,7 +29,7 @@ public class Kecamatan {
         return provinsi;
     }
 
-    public void setIdKecamtan(int id_kecamatan) {
+    public void setIdKecamatan(int id_kecamatan) {
         if (id_kecamatan < 0) {
             throw new IllegalArgumentException("Id Kecamatan Tidak Boleh Negatif!");
         }

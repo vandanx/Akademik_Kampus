@@ -25,7 +25,7 @@ public class Beasiswa {
         return penyelenggara;
     }
 
-    public String getketerangan() {
+    public String getKeterangan() {
         return keterangan;
     }
 

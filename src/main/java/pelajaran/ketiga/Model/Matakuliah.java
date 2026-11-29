@@ -34,7 +34,7 @@ public class Matakuliah {
         return semester;
     }
 
-    public KategoriMatakuliah getkategoriMatakuliah() {
+    public KategoriMatakuliah getKategoriMatakuliah() {
         return kategori_Matakuliah;
     }
 

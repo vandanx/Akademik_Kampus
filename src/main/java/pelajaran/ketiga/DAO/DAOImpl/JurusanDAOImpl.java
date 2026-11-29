@@ -16,7 +16,7 @@ public class JurusanDAOImpl implements JurusanDAO {
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, j.getKodeJurusan());
             ps.setString(2, j.getNamaJurusan());
-            ps.setString(3, j.getJejang());
+            ps.setString(3, j.getJenjang());
             ps.executeUpdate();
         }
     }
@@ -57,7 +57,7 @@ public class JurusanDAOImpl implements JurusanDAO {
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, j.getKodeJurusan());
             ps.setString(2, j.getNamaJurusan());
-            ps.setString(3, j.getJejang());
+            ps.setString(3, j.getJenjang());
             ps.setInt(4, j.getIdJurusan());
             ps.executeUpdate();
         }

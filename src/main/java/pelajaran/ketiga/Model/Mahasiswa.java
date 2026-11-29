@@ -28,9 +28,9 @@ public class Mahasiswa {
         setTempatLahir(tempat_lahir);
         setTanggalLahir(tanggal_lahir);
         setAlamat(alamat);
-        setKecamtan(kecamatan);
+        setKecamatan(kecamatan);
         setJurusan(jurusan);
-        setAsalSekolag(asal_Sekolah);
+        setAsalSekolah(asal_Sekolah);
         setTahunMasuk(tahun_masuk);
         setStatusMahasiswa(status_mahasiswa);
         setNoHp(no_hp);
@@ -61,7 +61,7 @@ public class Mahasiswa {
         return alamat;
     }
 
-    public Kecamatan getKecamtan() {
+    public Kecamatan getKecamatan() {
         return kecamatan;
     }
 
@@ -69,7 +69,7 @@ public class Mahasiswa {
         return jurusan;
     }
 
-    public AsalSekolah getAsalSekolag() {
+    public AsalSekolah getAsalSekolah() {
         return asal_sekolah;
     }
 
@@ -148,7 +148,7 @@ public class Mahasiswa {
         this.alamat = alamat.trim();
     }
 
-    public void setKecamtan(Kecamatan kecamatan) {
+    public void setKecamatan(Kecamatan kecamatan) {
         if (kecamatan == null) {
             throw new IllegalArgumentException("Kecamatan Tidak Boleh Kosong!");
         }
@@ -164,7 +164,7 @@ public class Mahasiswa {
         this.jurusan = jurusan;
     }
 
-    public void setAsalSekolag(AsalSekolah asal_Sekolah) {
+    public void setAsalSekolah(AsalSekolah asal_Sekolah) {
         if (asal_Sekolah == null) {
             throw new IllegalArgumentException("Asal Sekolah Tidak Boleh Kosong!");
         }
