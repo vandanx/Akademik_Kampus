@@ -9,12 +9,12 @@ import java.util.List;
 
 public class BidangIlmuDAOImpl implements BidangIlmuDAO {
     @Override
-    public void insert(BidangIlmu b) throws SQLException {
+    public void insert(BidangIlmu bi) throws SQLException {
         String sql = "INSERT INTO bidang_ilmu (nama_bidang) VALUES (?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, b.getNamaBidang());
+            ps.setString(1, bi.getNamaBidang());
             ps.executeUpdate();
         }
     }
@@ -51,12 +51,12 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
     }
 
     @Override
-    public void update(BidangIlmu b) throws SQLException {
+    public void update(BidangIlmu bi) throws SQLException {
         String sql = "UPDATE bidang_ilmu SET nama_bidang = ? WHERE id_bidang = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, b.getNamaBidang());
-            ps.setInt(2, b.getIdBidang());
+            ps.setString(1, bi.getNamaBidang());
+            ps.setInt(2, bi.getIdBidang());
             ps.executeUpdate();
         }
     }

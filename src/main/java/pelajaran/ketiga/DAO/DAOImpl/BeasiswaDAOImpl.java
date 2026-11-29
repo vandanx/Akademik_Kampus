@@ -1,0 +1,78 @@
+package pelajaran.ketiga.DAO.DAOImpl;
+
+import pelajaran.ketiga.DAO.BeasiswaDAO;
+import pelajaran.ketiga.Database.DatabaseConnection;
+import pelajaran.ketiga.Model.Beasiswa;
+import java.util.List;
+import java.sql.*;
+import java.util.ArrayList;
+
+public class BeasiswaDAOImpl implements BeasiswaDAO {
+    public void insert(Beasiswa bs) throws SQLException {
+        String sql = "INSERT INTO beasiswa (nama_beasiswa, penyelenggara, keterangan) VALUES (?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, bs.getNamaBeasiswa());
+            ps.setString(2, bs.getPenyelenggara());
+            ps.setString(3, bs.getKeterangan());
+            ps.executeUpdate();
+        }
+    }
+
+    public List<Beasiswa> findAll() throws SQLException {
+        String sql = "SELECT id_beasiswa, nama_beasiswa, penyelenggara, keterangan FROM beasiswa ORDER BY id_beasiswa";
+        List<Beasiswa> isiData = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                isiData.add(buatBeasiswa(rs));
+            }
+        }
+        return isiData;
+    }
+
+    public Beasiswa findById(int id_kategori) throws SQLException {
+        String sql = "SELECT id_beasiswa, nama_beasiswa, penyelenggara, keterangan FROM beasiswa where id_beasiswa = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_kategori);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return buatBeasiswa(rs);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public void update(Beasiswa bs) throws SQLException {
+        String sql = "UPDATE beasiswa SET nama_beasiswa = ?, penyelenggara = ?, keterangan = ? WHERE id_beasiswa = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, bs.getNamaBeasiswa());
+            ps.setString(2, bs.getPenyelenggara());
+            ps.setString(3, bs.getKeterangan());
+            ps.setInt(4, bs.getIdBeasiswa());
+            ps.executeUpdate();
+        }
+    }
+
+    public void delete(int id_beasiwa) throws SQLException {
+        String sql = "DELETE FROM beasiwa WHERE id_beasiwa = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_beasiwa);
+            ps.executeUpdate();
+        }
+    }
+
+    private Beasiswa buatBeasiswa(ResultSet rs) throws SQLException {
+        return new Beasiswa(
+                rs.getInt("id_beasiswa"),
+                rs.getString("nama_beasiswa"),
+                rs.getString("penyelenggara"),
+                rs.getString("keterangan"));
+    }
+}
