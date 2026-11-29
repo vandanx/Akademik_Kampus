@@ -171,11 +171,6 @@ public class Nilai {
     public void setNilaiHuruf(char nilai_huruf) {
         char nilai = Character.toUpperCase(nilai_huruf);
 
-        // if (nilai != 'A' && nilai != 'B' && nilai != 'C' && nilai != 'D' && nilai !=
-        // 'E') {
-        // throw new IllegalArgumentException("Nilai Huruf Harus A, B, C, D Atau E!");
-        // }
-
         if ("ABCDE".indexOf(nilai) == -1) {
             throw new IllegalArgumentException("Nilai Huruf Harus A, B, C, D Atau E!");
         }
