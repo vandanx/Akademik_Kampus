@@ -16,14 +16,26 @@ public class Nilai {
     private BigDecimal nilai_angka;
     private char nilai_huruf;
     private BigDecimal bobot;
+    private static final BigDecimal MAX_NILAI = new BigDecimal("100");
 
     public Nilai(int id_nilai, Mahasiswa mahasiswa, Matakuliah matakuliah, PengampuMatakuliah pengampu_matakuliah,
             Year tahun_akademik, int semester_akademik, BigDecimal nilai_tugas, BigDecimal nilai_uts,
             BigDecimal nilai_uas, BigDecimal nilai_angka, char nilai_huruf, BigDecimal bobot) {
-
+        setIdNilai(id_nilai);
+        setMahasiswa(mahasiswa);
+        setMataKuliah(matakuliah);
+        setPengampuMatakuliah(pengampu_matakuliah);
+        setTahunAkademik(tahun_akademik);
+        setSemesterAkademik(semester_akademik);
+        setNilaiTugas(nilai_tugas);
+        setNilaiUts(nilai_uts);
+        setNilaiUas(nilai_uas);
+        setNilaiAngka(nilai_angka);
+        setNilaiHuruf(nilai_huruf);
+        setBobot(bobot);
     }
 
-    public int getIdnilai() {
+    public int getIdNilai() {
         return id_nilai;
     }
 
@@ -124,7 +136,7 @@ public class Nilai {
     }
 
     public void setNilaiTugas(BigDecimal nilai_tugas) {
-        if (nilai_tugas == null || nilai_tugas.compareTo(BigDecimal.ZERO) < 0) {
+        if (nilai_tugas == null || nilai_tugas.compareTo(BigDecimal.ZERO) < 0 || nilai_tugas.compareTo(MAX_NILAI) > 0) {
             throw new IllegalArgumentException("Nilai Tugas harus lebih besar dari 0");
         }
 
@@ -132,7 +144,8 @@ public class Nilai {
     }
 
     public void setNilaiUts(BigDecimal nilai_uts) {
-        if (nilai_uts == null || nilai_uts.compareTo(BigDecimal.ZERO) < 0) {
+
+        if (nilai_uts == null || nilai_uts.compareTo(BigDecimal.ZERO) < 0 || nilai_uts.compareTo(MAX_NILAI) > 0) {
             throw new IllegalArgumentException("Nilai Uts harus lebih besar dari 0");
         }
 
@@ -140,7 +153,7 @@ public class Nilai {
     }
 
     public void setNilaiUas(BigDecimal nilai_uas) {
-        if (nilai_uas == null || nilai_uas.compareTo(BigDecimal.ZERO) < 0) {
+        if (nilai_uas == null || nilai_uas.compareTo(BigDecimal.ZERO) < 0 || nilai_uas.compareTo(MAX_NILAI) > 0) {
             throw new IllegalArgumentException("Nilai Uas harus lebih besar dari 0");
         }
 
@@ -148,7 +161,7 @@ public class Nilai {
     }
 
     public void setNilaiAngka(BigDecimal nilai_angka) {
-        if (nilai_angka == null || nilai_angka.compareTo(BigDecimal.ZERO) < 0) {
+        if (nilai_angka == null || nilai_angka.compareTo(BigDecimal.ZERO) < 0 || nilai_angka.compareTo(MAX_NILAI) > 0) {
             throw new IllegalArgumentException("Nominal harus lebih besar dari 0");
         }
 

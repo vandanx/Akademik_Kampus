@@ -51,7 +51,7 @@ public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
 
     @Override
     public void update(PangkatAkademik pk) throws SQLException {
-        String sql = "UPDATE pangkat_akademik SET nama_bidang = ? WHERE id_pangkat = ?";
+        String sql = "UPDATE pangkat_akademik SET nama_pangkat = ? WHERE id_pangkat = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, pk.getNamaPangkat());

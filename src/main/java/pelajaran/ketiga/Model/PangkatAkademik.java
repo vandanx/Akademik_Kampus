@@ -4,7 +4,7 @@ public class PangkatAkademik {
     private int id_pangkat;
     private String nama_pangkat;
 
-    public PangkatAkademik(int pangkat, String nama_pangkat) {
+    public PangkatAkademik(int id_pangkat, String nama_pangkat) {
         setIdPangkat(id_pangkat);
         setNamaPangkat(nama_pangkat);
     }

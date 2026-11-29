@@ -10,7 +10,7 @@ import java.util.List;
 public class JurusanDAOImpl implements JurusanDAO {
     @Override
     public void insert(Jurusan j) throws SQLException {
-        String sql = "INSERT INTO jurusan (kode_jurusan, nama_jurusan, jenjang) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO jurusan (kode_jurusan, nama_jurusan, jenjang) VALUES (?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {

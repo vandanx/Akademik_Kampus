@@ -39,7 +39,7 @@ public class Beasiswa {
 
     public void setNamaBeasiswa(String nama_beasiswa) {
         if (nama_beasiswa == null || nama_beasiswa.isBlank()) {
-            throw new IllegalArgumentException("Nama Beasiswa Tidak Boleh Kosonh!");
+            throw new IllegalArgumentException("Nama Beasiswa Tidak Boleh Kosong!");
         }
 
         this.nama_beasiswa = nama_beasiswa.trim();
@@ -54,6 +54,6 @@ public class Beasiswa {
     }
 
     public void setKeterangan(String keterangan) {
-        this.keterangan = (keterangan == null) ? null : keterangan.trim();
+        this.keterangan = (keterangan == null || keterangan.isBlank()) ? null : keterangan.trim();
     }
 }

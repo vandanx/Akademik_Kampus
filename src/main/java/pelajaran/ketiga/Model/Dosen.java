@@ -23,6 +23,7 @@ public class Dosen {
         setNamaDosen(nama_dosen);
         setJenisKelamin(jenis_kelamin);
         setTempatLahir(tempat_lahir);
+        setTanggalLahir(tanggal_lahir);
         setAlamat(alamat);
         setNoHp(no_hp);
         setEmail(email);

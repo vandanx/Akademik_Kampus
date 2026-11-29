@@ -10,9 +10,9 @@ import java.util.List;
 public class KecamatanDAOImpl implements KecamatanDAO {
     @Override
     public void insert(Kecamatan kc) throws SQLException {
-        String sql = "INSERT INTO kecamatan (nama_kecamatan, kabupaten_kota, provinsi VALUES (?, ?, ?))";
+        String sql = "INSERT INTO kecamatan (nama_kecamatan, kabupaten_kota, provinsi) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareCall(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, kc.getNamaKecamatan());
             ps.setString(2, kc.getKabupatenKota());
             ps.setString(3, kc.getProvinsi());
@@ -57,7 +57,7 @@ public class KecamatanDAOImpl implements KecamatanDAO {
             ps.setString(1, kc.getNamaKecamatan());
             ps.setString(2, kc.getKabupatenKota());
             ps.setString(3, kc.getProvinsi());
-            ps.setInt(5, kc.getIdKecamatan());
+            ps.setInt(4, kc.getIdKecamatan());
             ps.executeUpdate();
         }
     }

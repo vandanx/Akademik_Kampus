@@ -5,8 +5,8 @@ public class Matakuliah {
     private String nama_mk;
     private int sks;
     private int semester;
-    KategoriMatakuliah kategori_Matakuliah;
-    Kurikulum kurikulum;
+    private KategoriMatakuliah kategori_Matakuliah;
+    private Kurikulum kurikulum;
 
     public Matakuliah(String kode_mk, String nama_mk, int sks, int semester,
             KategoriMatakuliah kategori_Matakuliah, Kurikulum kurikulum) {

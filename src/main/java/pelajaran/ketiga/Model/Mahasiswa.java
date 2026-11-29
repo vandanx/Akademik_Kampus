@@ -116,7 +116,7 @@ public class Mahasiswa {
             throw new IllegalArgumentException("Jenis Kelamin Harus L Atau P!");
         }
 
-        this.jenis_kelamin = jenis_kelamin;
+        this.jenis_kelamin = nilai;
     }
 
     public void setTempatLahir(String tempat_lahir) {

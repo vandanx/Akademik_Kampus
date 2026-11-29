@@ -6,7 +6,9 @@ public class Krs {
     private PengampuMatakuliah pengampu_matakuliah;
 
     public Krs(int id_krs, Mahasiswa mahasiswa, PengampuMatakuliah pengampu_matakuliah) {
-
+        setIdKrs(id_krs);
+        setMahasiswa(mahasiswa);
+        setPengampuMatakuliah(pengampu_matakuliah);
     }
 
     public int getIdKrs() {
