@@ -18,7 +18,9 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                bi.setIdBidang(rs.getInt(1));
+                if (rs.next()) {
+                    bi.setIdBidang(rs.getInt(1));
+                }
             }
         }
     }

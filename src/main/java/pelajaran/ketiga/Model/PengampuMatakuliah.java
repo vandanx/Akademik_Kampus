@@ -68,14 +68,14 @@ public class PengampuMatakuliah {
         }
 
         if (tahun_akademik.isAfter(Year.now())) {
-            throw new IllegalArgumentException("Matakuliah Tidak Boleh Di Masadepan!");
+            throw new IllegalArgumentException("Tahun Akademik Tidak Boleh Di Masadepan!");
         }
 
         this.tahun_akademik = tahun_akademik;
     }
 
     public void setSemesterAkademik(int semester_akademik) {
-        if (semester_akademik < 0) {
+        if (semester_akademik <= 0) {
             throw new IllegalArgumentException("Semester Akademik Tidak Boleh Negatif!");
         }
 

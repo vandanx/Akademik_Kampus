@@ -19,7 +19,9 @@ public class KecamatanDAOImpl implements KecamatanDAO {
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                kc.setIdKecamatan(rs.getInt(1));
+                if (rs.next()) {
+                    kc.setIdKecamatan(rs.getInt(1));
+                }
             }
         }
     }

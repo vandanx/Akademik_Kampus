@@ -18,7 +18,9 @@ public class KategoriMatakuliahDAOImpl implements KategoriMatakuliahDAO {
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                km.setIdKategori(rs.getInt(1));
+                if (rs.next()) {
+                    km.setIdKategori(rs.getInt(1));
+                }
             }
         }
     }

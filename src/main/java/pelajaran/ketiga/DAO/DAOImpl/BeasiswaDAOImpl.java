@@ -41,11 +41,11 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
     }
 
     @Override
-    public Beasiswa findById(int id_kategori) throws SQLException {
+    public Beasiswa findById(int id_beasiswa) throws SQLException {
         String sql = "SELECT id_beasiswa, nama_beasiswa, penyelenggara, keterangan FROM beasiswa where id_beasiswa = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id_kategori);
+            ps.setInt(1, id_beasiswa);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return buatBeasiswa(rs);
@@ -73,14 +73,14 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
     }
 
     @Override
-    public void delete(int id_beasiwa) throws SQLException {
-        String sql = "DELETE FROM beasiwa WHERE id_beasiwa = ?";
+    public void delete(int id_beasiswa) throws SQLException {
+        String sql = "DELETE FROM beasiswa WHERE id_beasiswa = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id_beasiwa);
+            ps.setInt(1, id_beasiswa);
             int baris = ps.executeUpdate();
             if (baris == 0) {
-                throw new SQLException("Beasiswa Dengan Id " + id_beasiwa + " Tidak Di Temukan");
+                throw new SQLException("Beasiswa Dengan Id " + id_beasiswa + " Tidak Di Temukan");
             }
         }
     }

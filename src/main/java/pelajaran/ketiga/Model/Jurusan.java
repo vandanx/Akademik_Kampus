@@ -4,13 +4,13 @@ public class    Jurusan {
     private int id_jurusan;
     private String kode_jurusan;
     private String nama_jurusan;
-    private String jejang;
+    private String jenjang;
 
-    public Jurusan(int id_jurusan, String kode_jurusan, String nama_jurusan, String jejang) {
+    public Jurusan(int id_jurusan, String kode_jurusan, String nama_jurusan, String jenjang) {
         setIdJurusan(id_jurusan);
         setKodeJurusan(kode_jurusan);
         setNamaJurusan(nama_jurusan);
-        setJenjang(jejang);
+        setJenjang(jenjang);
     }
 
     public int getIdJurusan() {
@@ -26,7 +26,7 @@ public class    Jurusan {
     }
 
     public String getJenjang() {
-        return jejang;
+        return jenjang;
     }
 
     public void setIdJurusan(int id_jurusan) {
@@ -52,11 +52,11 @@ public class    Jurusan {
         this.nama_jurusan = nama_jurusan.trim();
     }
 
-    public void setJenjang(String jejang) {
-        if (jejang == null || jejang.isBlank()) {
-            throw new IllegalArgumentException("Jejang Tidak Boleh Kosong!");
+    public void setJenjang(String jenjang) {
+        if (jenjang == null || jenjang.isBlank()) {
+            throw new IllegalArgumentException("Jenjang Tidak Boleh Kosong!");
         }
 
-        this.jejang = jejang.trim();
+        this.jenjang = jenjang.trim();
     }
 }

@@ -20,7 +20,9 @@ public class JurusanDAOImpl implements JurusanDAO {
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                j.setIdJurusan(rs.getInt(1));
+                if (rs.next()) {
+                    j.setIdJurusan(rs.getInt(1));
+                }
             }
         }
     }

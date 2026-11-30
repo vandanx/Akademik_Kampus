@@ -18,6 +18,13 @@ public class Nilai {
     private BigDecimal bobot;
     private static final BigDecimal MAX_NILAI = new BigDecimal("100");
 
+    private BigDecimal validasiRentangNilai(BigDecimal nilai, String namaField) {
+        if (nilai == null || nilai.compareTo(BigDecimal.ZERO) < 0 || nilai.compareTo(MAX_NILAI) > 0) {
+            throw new IllegalArgumentException(namaField + " harus antara 0 sampai 100!");
+        }
+        return nilai;
+    }
+
     public Nilai(int id_nilai, Mahasiswa mahasiswa, Matakuliah matakuliah, PengampuMatakuliah pengampu_matakuliah,
             Year tahun_akademik, int semester_akademik, BigDecimal nilai_tugas, BigDecimal nilai_uts,
             BigDecimal nilai_uas, BigDecimal nilai_angka, char nilai_huruf, BigDecimal bobot) {
@@ -121,14 +128,14 @@ public class Nilai {
         }
 
         if (tahun_akademik.isAfter(Year.now())) {
-            throw new IllegalArgumentException("Pengampu Matakuliah Tidak Boleh Di Masadepan!");
+            throw new IllegalArgumentException("Tahun Akademik Tidak Boleh Di Masadepan!");
         }
 
         this.tahun_akademik = tahun_akademik;
     }
 
     public void setSemesterAkademik(int semester_akademik) {
-        if (semester_akademik < 0) {
+        if (semester_akademik <= 0) {
             throw new IllegalArgumentException("Semester Akademik Tidak Boleh Negatif!");
         }
 
@@ -136,36 +143,19 @@ public class Nilai {
     }
 
     public void setNilaiTugas(BigDecimal nilai_tugas) {
-        if (nilai_tugas == null || nilai_tugas.compareTo(BigDecimal.ZERO) < 0 || nilai_tugas.compareTo(MAX_NILAI) > 0) {
-            throw new IllegalArgumentException("Nilai Tugas harus lebih besar dari 0");
-        }
-
-        this.nilai_tugas = nilai_tugas;
+        this.nilai_tugas = validasiRentangNilai(nilai_tugas, "Nilai Tugas");
     }
 
     public void setNilaiUts(BigDecimal nilai_uts) {
-
-        if (nilai_uts == null || nilai_uts.compareTo(BigDecimal.ZERO) < 0 || nilai_uts.compareTo(MAX_NILAI) > 0) {
-            throw new IllegalArgumentException("Nilai Uts harus lebih besar dari 0");
-        }
-
-        this.nilai_uts = nilai_uts;
+        this.nilai_uts = validasiRentangNilai(nilai_uts, "Nilai UTS");
     }
 
     public void setNilaiUas(BigDecimal nilai_uas) {
-        if (nilai_uas == null || nilai_uas.compareTo(BigDecimal.ZERO) < 0 || nilai_uas.compareTo(MAX_NILAI) > 0) {
-            throw new IllegalArgumentException("Nilai Uas harus lebih besar dari 0");
-        }
-
-        this.nilai_uas = nilai_uas;
+        this.nilai_uas = validasiRentangNilai(nilai_uas, "Nilai UAS");
     }
 
     public void setNilaiAngka(BigDecimal nilai_angka) {
-        if (nilai_angka == null || nilai_angka.compareTo(BigDecimal.ZERO) < 0 || nilai_angka.compareTo(MAX_NILAI) > 0) {
-            throw new IllegalArgumentException("Nominal harus lebih besar dari 0");
-        }
-
-        this.nilai_angka = nilai_angka;
+        this.nilai_angka = validasiRentangNilai(nilai_angka, "Nilai Angka");
     }
 
     public void setNilaiHuruf(char nilai_huruf) {
@@ -179,8 +169,8 @@ public class Nilai {
     }
 
     public void setBobot(BigDecimal bobot) {
-        if (bobot == null || bobot.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Bobot harus lebih besar dari 0");
+        if (bobot == null || bobot.compareTo(BigDecimal.ZERO) < 0 || bobot.compareTo(new BigDecimal("4.00")) > 0) {
+            throw new IllegalArgumentException("Bobot harus antara 0 sampai 4!");
         }
 
         this.bobot = bobot;

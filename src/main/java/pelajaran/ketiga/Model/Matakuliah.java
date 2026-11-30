@@ -59,7 +59,7 @@ public class Matakuliah {
     }
 
     public void setSks(int sks) {
-        if (sks < 0) {
+        if (sks <= 0) {
             throw new IllegalArgumentException("Sks Tidak Boleh Negatif!");
         }
 
@@ -67,7 +67,7 @@ public class Matakuliah {
     }
 
     public void setSemester(int semester) {
-        if (semester < 0) {
+        if (semester <= 0) {
             throw new IllegalArgumentException("Semester Tidak Boleh Negatif!");
         }
 

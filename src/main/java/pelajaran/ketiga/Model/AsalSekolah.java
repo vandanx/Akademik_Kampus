@@ -48,8 +48,8 @@ public class AsalSekolah {
             throw new IllegalArgumentException("NPSN Tidak Boleh Kosong!");
         }
 
-        if (!npsn.trim().matches("\\d{10}")) {
-            throw new IllegalArgumentException("NPSN Harus 10 Digit Anggka!");
+        if (!npsn.trim().matches("\\d{8}")) {
+            throw new IllegalArgumentException("NPSN Harus 8 Digit Angka!");
         }
 
         this.npsn = npsn.trim();
@@ -57,7 +57,7 @@ public class AsalSekolah {
 
     public void setNamaSekolah(String nama_sekolah) {
         if (nama_sekolah == null || nama_sekolah.isBlank()) {
-            throw new IllegalArgumentException("Nama Sekolah Tidak Boleh Koosong!");
+            throw new IllegalArgumentException("Nama Sekolah Tidak Boleh Kosong!");
         }
 
         this.nama_sekolah = nama_sekolah.trim();

@@ -86,8 +86,8 @@ public class Dosen {
             throw new IllegalArgumentException("NIDN Tidak Boleh Kosong!");
         }
 
-        if (!nidn.trim().matches("\\d{15}")) {
-            throw new IllegalArgumentException("NIDN Harus 15 Digit Anggka!");
+        if (!nidn.trim().matches("\\d{10}")) {
+            throw new IllegalArgumentException("NIDN Harus 10 Digit Anggka!");
         }
 
         this.nidn = nidn.trim();

@@ -19,7 +19,9 @@ public class GolonganDAOImpl implements GolonganDAO {
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                g.setIdGolongan(rs.getInt(1));
+                if (rs.next()) {
+                    g.setIdGolongan(rs.getInt(1));
+                }
             }
         }
     }

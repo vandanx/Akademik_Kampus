@@ -18,7 +18,9 @@ public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                pk.setIdPangkat(rs.getInt(1));
+                if (rs.next()) {
+                    pk.setIdPangkat(rs.getInt(1));
+                }
             }
         }
     }
@@ -39,11 +41,11 @@ public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
     }
 
     @Override
-    public PangkatAkademik findById(int id_pongkat) throws SQLException {
+    public PangkatAkademik findById(int id_pangkat) throws SQLException {
         String sql = "SELECT id_pangkat, nama_pangkat FROM pangkat_akademik WHERE id_pangkat = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id_pongkat);
+            ps.setInt(1, id_pangkat);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return buatPangkatAkademik(rs);
