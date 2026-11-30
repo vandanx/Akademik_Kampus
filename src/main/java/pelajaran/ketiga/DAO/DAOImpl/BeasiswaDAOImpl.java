@@ -12,11 +12,17 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
     public void insert(Beasiswa bs) throws SQLException {
         String sql = "INSERT INTO beasiswa (nama_beasiswa, penyelenggara, keterangan) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, bs.getNamaBeasiswa());
             ps.setString(2, bs.getPenyelenggara());
             ps.setString(3, bs.getKeterangan());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    bs.setIdBeasiswa(rs.getInt(1));
+                }
+            }
         }
     }
 

@@ -13,10 +13,14 @@ public class GolonganDAOImpl implements GolonganDAO {
         String sql = "INSERT INTO golongan (kode_golongan, keterangan) VALUES (?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, g.getKodeGolongan());
             ps.setString(2, g.getKeterangan());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                g.setIdGolongan(rs.getInt(1));
+            }
         }
     }
 

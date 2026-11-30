@@ -13,11 +13,15 @@ public class JurusanDAOImpl implements JurusanDAO {
         String sql = "INSERT INTO jurusan (kode_jurusan, nama_jurusan, jenjang) VALUES (?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, j.getKodeJurusan());
             ps.setString(2, j.getNamaJurusan());
             ps.setString(3, j.getJenjang());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                j.setIdJurusan(rs.getInt(1));
+            }
         }
     }
 

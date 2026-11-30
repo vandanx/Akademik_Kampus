@@ -13,9 +13,13 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         String sql = "INSERT INTO bidang_ilmu (nama_bidang) VALUES (?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, bi.getNamaBidang());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                bi.setIdBidang(rs.getInt(1));
+            }
         }
     }
 

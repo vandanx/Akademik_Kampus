@@ -12,11 +12,15 @@ public class KecamatanDAOImpl implements KecamatanDAO {
     public void insert(Kecamatan kc) throws SQLException {
         String sql = "INSERT INTO kecamatan (nama_kecamatan, kabupaten_kota, provinsi) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, kc.getNamaKecamatan());
             ps.setString(2, kc.getKabupatenKota());
             ps.setString(3, kc.getProvinsi());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                kc.setIdKecamatan(rs.getInt(1));
+            }
         }
     }
 

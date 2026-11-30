@@ -13,9 +13,13 @@ public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
         String sql = "INSERT INTO pangkat_akademik (nama_pangkat) VALUES (?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, pk.getNamaPangkat());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                pk.setIdPangkat(rs.getInt(1));
+            }
         }
     }
 

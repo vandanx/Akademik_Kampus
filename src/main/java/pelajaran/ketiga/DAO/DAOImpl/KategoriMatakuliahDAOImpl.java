@@ -13,9 +13,13 @@ public class KategoriMatakuliahDAOImpl implements KategoriMatakuliahDAO {
     public void insert(KategoriMatakuliah km) throws SQLException {
         String sql = "INSERT INTO kategori_matakuliah (nama_kategori) VALUES (?)";
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, km.getNamaKategori());
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                km.setIdKategori(rs.getInt(1));
+            }
         }
     }
 
