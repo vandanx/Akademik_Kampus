@@ -8,6 +8,7 @@ import java.sql.*;
 import java.util.ArrayList;
 
 public class BeasiswaDAOImpl implements BeasiswaDAO {
+    @Override
     public void insert(Beasiswa bs) throws SQLException {
         String sql = "INSERT INTO beasiswa (nama_beasiswa, penyelenggara, keterangan) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -19,6 +20,7 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
         }
     }
 
+    @Override
     public List<Beasiswa> findAll() throws SQLException {
         String sql = "SELECT id_beasiswa, nama_beasiswa, penyelenggara, keterangan FROM beasiswa ORDER BY id_beasiswa";
         List<Beasiswa> isiData = new ArrayList<>();
@@ -32,6 +34,7 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
         return isiData;
     }
 
+    @Override
     public Beasiswa findById(int id_kategori) throws SQLException {
         String sql = "SELECT id_beasiswa, nama_beasiswa, penyelenggara, keterangan FROM beasiswa where id_beasiswa = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -47,6 +50,7 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
         return null;
     }
 
+    @Override
     public void update(Beasiswa bs) throws SQLException {
         String sql = "UPDATE beasiswa SET nama_beasiswa = ?, penyelenggara = ?, keterangan = ? WHERE id_beasiswa = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -55,16 +59,23 @@ public class BeasiswaDAOImpl implements BeasiswaDAO {
             ps.setString(2, bs.getPenyelenggara());
             ps.setString(3, bs.getKeterangan());
             ps.setInt(4, bs.getIdBeasiswa());
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Beasiswa Dengan Id " + bs.getIdBeasiswa() + " Tidak Di Temukan");
+            }
         }
     }
 
+    @Override
     public void delete(int id_beasiwa) throws SQLException {
         String sql = "DELETE FROM beasiwa WHERE id_beasiwa = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_beasiwa);
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Beasiswa Dengan Id " + id_beasiwa + " Tidak Di Temukan");
+            }
         }
     }
 

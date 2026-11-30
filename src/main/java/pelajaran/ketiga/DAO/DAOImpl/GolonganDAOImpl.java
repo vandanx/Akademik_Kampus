@@ -57,7 +57,10 @@ public class GolonganDAOImpl implements GolonganDAO {
             ps.setString(1, g.getKodeGolongan());
             ps.setString(2, g.getKeterangan());
             ps.setInt(3, g.getIdGolongan());
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Golongan Dengan Id " + g.getIdGolongan() + " Tidak Di Temukan");
+            }
         }
     }
 
@@ -67,7 +70,10 @@ public class GolonganDAOImpl implements GolonganDAO {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_golongan);
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Golongan Dengan Id " + id_golongan + " Tidak Di Temukan");
+            }
         }
     }
 

@@ -59,7 +59,10 @@ public class JurusanDAOImpl implements JurusanDAO {
             ps.setString(2, j.getNamaJurusan());
             ps.setString(3, j.getJenjang());
             ps.setInt(4, j.getIdJurusan());
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Jurusan Dengan Id " + j.getIdJurusan() + " Tidak Di Temukan");
+            }
         }
     }
 
@@ -69,7 +72,10 @@ public class JurusanDAOImpl implements JurusanDAO {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_jurusan);
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Jurusan Dengan Id " + id_jurusan + " Tidak Di Temukan");
+            }
         }
     }
 

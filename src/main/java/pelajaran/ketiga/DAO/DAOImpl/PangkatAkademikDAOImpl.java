@@ -56,7 +56,10 @@ public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, pk.getNamaPangkat());
             ps.setInt(2, pk.getIdPangkat());
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Pangkat Dengan Id " + pk.getIdPangkat() + " Tidak Di Temukan");
+            }
         }
     }
 
@@ -66,7 +69,10 @@ public class PangkatAkademikDAOImpl implements PangkatAkademikDAO {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_pangkat);
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Pangkat Dengan Id " + id_pangkat + " Tidak Di Temukan");
+            }
         }
     }
 

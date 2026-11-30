@@ -58,7 +58,10 @@ public class KecamatanDAOImpl implements KecamatanDAO {
             ps.setString(2, kc.getKabupatenKota());
             ps.setString(3, kc.getProvinsi());
             ps.setInt(4, kc.getIdKecamatan());
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Kecamatan Dengan Id " + kc.getIdKecamatan() + " Tidak Di Temukan");
+            }
         }
     }
 
@@ -68,7 +71,10 @@ public class KecamatanDAOImpl implements KecamatanDAO {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_kecamatan);
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Kecamatan Dengan Id " + id_kecamatan + " Tidak Di Temukan");
+            }
         }
     }
 

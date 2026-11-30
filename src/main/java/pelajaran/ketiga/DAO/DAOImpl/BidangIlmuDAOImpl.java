@@ -57,7 +57,10 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, bi.getNamaBidang());
             ps.setInt(2, bi.getIdBidang());
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Bidang Ilmu Dengan Id " + bi.getIdBidang() + " Tidak Di Temukan");
+            }
         }
     }
 
@@ -67,7 +70,10 @@ public class BidangIlmuDAOImpl implements BidangIlmuDAO {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id_bidang);
-            ps.executeUpdate();
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Bidang Ilmu Dengan Id " + id_bidang + " Tidak Di Temukan");
+            }
         }
     }
 
