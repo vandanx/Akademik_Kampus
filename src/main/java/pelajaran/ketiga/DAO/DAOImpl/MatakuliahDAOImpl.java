@@ -17,29 +17,88 @@ public class MatakuliahDAOImpl implements MatakuliahDAO {
 
     @Override
     public void inser(Matakuliah mk) throws SQLException {
+        String sql = "INSERT INTO (kode_mk, nama_mk, sks, semester, id_kategori, id_kurikulum) VALUES (?, ?, ?, ?, ?, ?)";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, mk.getKodeMk());
+            ps.setString(2, mk.getNamaMk());
+            ps.setInt(3, mk.getSks());
+            ps.setInt(4, mk.getSemester());
+            ps.setInt(5, mk.getKategoriMatakuliah().getIdKategori());
+            ps.setInt(6, mk.getKurikulum().getIdKurikulum());
+            ps.executeUpdate();
+        }
     }
 
     @Override
     public List<Matakuliah> findAll() throws SQLException {
+        String sql = SELECT_JOIN + " ORDER BY mk.kode_mk";
+
         List<Matakuliah> isiData = new ArrayList<>();
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                isiData.add(buatMatakuliah(rs));
+            }
+        }
 
         return isiData;
     }
 
     @Override
     public Matakuliah findByKodeMk(String kode_mk) throws SQLException {
+        String sql = SELECT_JOIN + " WHERE mk.kode_mk = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, kode_mk);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return buatMatakuliah(rs);
+                }
+            }
+        }
+
         return null;
     }
 
     @Override
     public void update(Matakuliah mk) throws SQLException {
+        String sql = "UPDATE matakuliah SET nama_mk = ?, sks = ?, semester = ?, id_kategori = ?, id_kurikulum = ? WHERE kode_mk = ?";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, mk.getNamaMk());
+            ps.setInt(2, mk.getSks());
+            ps.setInt(3, mk.getSemester());
+            ps.setInt(4, mk.getKategoriMatakuliah().getIdKategori());
+            ps.setInt(5, mk.getKurikulum().getIdKurikulum());
+            ps.setString(6, mk.getKodeMk());
+
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Matakuliah Dengan Kode Matakuliah " + mk.getKodeMk() + " Tidak Di Temukan!");
+            }
+        }
     }
 
     @Override
     public void delete(String kode_mk) throws SQLException {
+        String sql = "DELETE FROM matakuliah WHERE kode_mk = ?";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, kode_mk);
+
+            int baris = ps.executeUpdate();
+            if (baris == 0) {
+                throw new SQLException("Matakuliah Dengan Kode Matakuliah " + kode_mk + " Tidak Di Temukan!");
+            }
+        }
     }
 
     public Matakuliah buatMatakuliah(ResultSet rs) throws SQLException {
