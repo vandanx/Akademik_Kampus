@@ -113,7 +113,7 @@ public class DosenDAOImpl implements DosenDAO {
 
         String jk = rs.getString("jenis_kelamin");
         if (jk == null || jk.isBlank()) {
-            throw new SQLException("Data jenis_kelamin dosen dengan NIDN "
+            throw new SQLException("Data Jenis Kelamin dosen dengan NIDN "
                     + rs.getString("nidn") + " kosong atau NULL di database!");
         }
         char jenisKelamin = jk.trim().charAt(0);
