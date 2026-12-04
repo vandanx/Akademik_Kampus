@@ -114,7 +114,7 @@ public class MahasiswaDAOImpl implements MahasiswaDAO {
         }
     }
 
-    private Kecamatan buatKecamatan(ResultSet rs, String awalan) throws SQLException {
+    private Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
         return new Kecamatan(
                 rs.getInt("id_kecamatan"),
                 rs.getString("nama_kecamatan"),
