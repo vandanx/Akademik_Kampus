@@ -8,14 +8,19 @@ import java.time.Year;
 import pelajaran.ketiga.DAO.KrsDAO;
 import pelajaran.ketiga.Database.DatabaseConnection;
 import pelajaran.ketiga.Model.Krs;
+import pelajaran.ketiga.Model.Kurikulum;
 import pelajaran.ketiga.Model.Mahasiswa;
+import pelajaran.ketiga.Model.Matakuliah;
 import pelajaran.ketiga.Model.Kecamatan;
 import pelajaran.ketiga.Model.Jurusan;
+import pelajaran.ketiga.Model.KategoriMatakuliah;
 import pelajaran.ketiga.Model.AsalSekolah;
 import pelajaran.ketiga.Model.Dosen;
 import pelajaran.ketiga.Model.BidangIlmu;
 import pelajaran.ketiga.Model.PangkatAkademik;
+import pelajaran.ketiga.Model.PengampuMatakuliah;
 import pelajaran.ketiga.Model.Golongan;
+import pelajaran.ketiga.MethodClass.JenisKelamin;
 
 public class KrsDAOImpl implements KrsDAO {
 
@@ -23,29 +28,89 @@ public class KrsDAOImpl implements KrsDAO {
 
     @Override
     public void insert(Krs k) throws SQLException {
+        String sql = "INSERT INTO krs (nim, id_pengampu) VALUES (?, ?)";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, k.getMahasiswa().getNim());
+            ps.setInt(2, k.getPengampuMatakuliah().getIdPengampu());
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    k.setIdKrs(rs.getInt(1));
+                }
+            }
+        }
     }
 
     @Override
     public List<Krs> findAll() throws SQLException {
+        String sql = SELECT_JOIN + " ORDER BY id_krs";
+
         List<Krs> isiData = new ArrayList<>();
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                isiData.add(buatKrs(rs));
+            }
+        }
 
         return isiData;
     }
 
     @Override
     public Krs findById(int id_krs) throws SQLException {
+        String sql = SELECT_JOIN + " WHERE id_krs = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_krs);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return buatKrs(rs);
+                }
+            }
+        }
+
         return null;
     }
 
     @Override
     public void update(Krs k) throws SQLException {
+        String sql = "UPDATE krs SET nim = ?, id_pengampu = ? WHERE id_krs = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, k.getMahasiswa().getNim());
+            ps.setInt(2, k.getPengampuMatakuliah().getIdPengampu());
+            ps.setInt(3, k.getIdKrs());
+
+            int baris = ps.executeUpdate();
+
+            if (baris == 0) {
+                throw new SQLException("Krs Dengan Id " + k.getIdKrs() + " Tidak Di Temukan!");
+            }
+        }
 
     }
 
     @Override
     public void delete(int id_krs) throws SQLException {
+        String sql = "DELETE FROM krs WHERE id_krs = ?";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id_krs);
+
+            int baris = ps.executeUpdate();
+
+            if (baris == 0) {
+                throw new SQLException("Krs Dengan Id " + id_krs + " Tidak Di Temukan!");
+            }
+        }
     }
 
     private Kecamatan buatKecamatan(ResultSet rs, String alias) throws SQLException {
@@ -65,6 +130,13 @@ public class KrsDAOImpl implements KrsDAO {
     }
 
     private Krs buatKrs(ResultSet rs) throws SQLException {
+
+        String jk = rs.getString("jenis_kelamin");
+
+        char jenisKelaminMahasiswa = JenisKelamin.validasiJenisKelamin(jk, "Mahasiswa Dengan Nim", rs.getString("nim"));
+
+        char jenisKelaminDosen = JenisKelamin.validasiJenisKelamin(jk, "Dosen Dengan Nidn", rs.getString("nidn"));
+
         Kecamatan kecamatanMahasiswa = buatKecamatan(rs, "mhs_");
         Kecamatan kecamatanAsalSekolah = buatKecamatan(rs, "sek_");
 
@@ -80,18 +152,75 @@ public class KrsDAOImpl implements KrsDAO {
                 kecamatanAsalSekolah);
 
         Mahasiswa mahasiswa = new Mahasiswa(
-                SELECT_JOIN,
-                SELECT_JOIN,
-                0,
-                SELECT_JOIN,
-                null,
-                SELECT_JOIN,
+                rs.getString("nim"),
+                rs.getString("nama_mahasiswa"),
+                jenisKelaminMahasiswa,
+                rs.getString("tempat_lahir"),
+                rs.getDate("tanggal_lahir").toLocalDate(),
+                rs.getString("alamat"),
                 kecamatanMahasiswa,
                 jurusanMahasiswa,
                 asalSekolah,
-                null,
-                SELECT_JOIN,
-                SELECT_JOIN,
-                SELECT_JOIN);
+                Year.of(rs.getInt("tahun_masuk")),
+                rs.getString("status_mahasiswa"),
+                rs.getString("no_hp"),
+                rs.getString("email"));
+
+        BidangIlmu bidangIlmu = new BidangIlmu(
+                rs.getInt("id_bidang"),
+                rs.getString("nama_bidang"));
+
+        PangkatAkademik pangkatAkademik = new PangkatAkademik(
+                rs.getInt("id_pangkat"),
+                rs.getString("nama_pangkat"));
+
+        Golongan golongan = new Golongan(
+                rs.getInt("id_golongan"),
+                rs.getString("kode_golongan"),
+                rs.getString("keterangan"));
+
+        Dosen dosen = new Dosen(
+                rs.getString("nidn"),
+                rs.getString("nama_dosen"),
+                jenisKelaminDosen,
+                rs.getString("tempat_lahir"),
+                rs.getDate("tanggal_lahir").toLocalDate(),
+                rs.getString("alamat"),
+                rs.getString("no_hp"),
+                rs.getString("email"),
+                jurusanDosen,
+                bidangIlmu,
+                pangkatAkademik,
+                golongan);
+
+        KategoriMatakuliah kategoriMatakuliah = new KategoriMatakuliah(
+                rs.getInt("id_kategori"),
+                rs.getString("nama_kategori"));
+
+        Kurikulum kurikulum = new Kurikulum(
+                rs.getInt("id_kurikulum"),
+                Year.of(rs.getInt("tahun_kurikulum")),
+                rs.getString("nama_kurikulum"),
+                jurusanKurikulum);
+
+        Matakuliah matakuliah = new Matakuliah(
+                rs.getString("kode_mk"),
+                rs.getString("nama_mk"),
+                rs.getInt("sks"),
+                rs.getInt("semester"),
+                kategoriMatakuliah,
+                kurikulum);
+
+        PengampuMatakuliah pengampuMatakuliah = new PengampuMatakuliah(
+                rs.getInt("id_pengampu"),
+                dosen,
+                matakuliah,
+                Year.of(rs.getInt("tahun_akademik")),
+                rs.getInt("semester_akademik"));
+
+        return new Krs(
+                rs.getInt("id_krs"),
+                mahasiswa,
+                pengampuMatakuliah);
     }
 }

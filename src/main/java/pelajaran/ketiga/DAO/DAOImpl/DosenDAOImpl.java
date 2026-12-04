@@ -11,6 +11,7 @@ import pelajaran.ketiga.Model.BidangIlmu;
 import pelajaran.ketiga.Model.PangkatAkademik;
 import pelajaran.ketiga.Model.Golongan;
 import pelajaran.ketiga.Database.DatabaseConnection;
+import pelajaran.ketiga.MethodClass.JenisKelamin;
 
 public class DosenDAOImpl implements DosenDAO {
     private static final String SELECT_JOIN = "SELECT d.nidn, d.nama_dosen, d.jenis_kelamin, d.tempat_lahir, d.tanggal_lahir, d.alamat, d.no_hp, d.email, j.id_jurusan, j.kode_jurusan, j.nama_jurusan, j.jenjang, b.id_bidang, b.nama_bidang, p.id_pangkat, p.nama_pangkat, g.id_golongan, g.kode_golongan, g.keterangan FROM dosen d JOIN jurusan j ON d.id_jurusan = j.id_jurusan JOIN bidang_ilmu b ON d.id_bidang = b.id_bidang JOIN pangkat_akademik p ON d.id_pangkat = p.id_pangkat JOIN golongan g ON d.id_golongan = g.id_golongan";
@@ -112,11 +113,8 @@ public class DosenDAOImpl implements DosenDAO {
     private Dosen buatDosen(ResultSet rs) throws SQLException {
 
         String jk = rs.getString("jenis_kelamin");
-        if (jk == null || jk.isBlank()) {
-            throw new SQLException("Data Jenis Kelamin dosen dengan NIDN "
-                    + rs.getString("nidn") + " kosong atau NULL di database!");
-        }
-        char jenisKelamin = jk.trim().charAt(0);
+
+        char jenisKelamin = JenisKelamin.validasiJenisKelamin(jk, "Dosen Dengan Nidn", rs.getString("nidn"));
 
         Jurusan jurusan = new Jurusan(
                 rs.getInt("id_jurusan"),

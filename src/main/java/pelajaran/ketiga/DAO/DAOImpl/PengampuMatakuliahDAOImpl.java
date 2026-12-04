@@ -23,7 +23,7 @@ public class PengampuMatakuliahDAOImpl implements PengampuMatakuliahDAO {
 
         @Override
         public void insert(PengampuMatakuliah pm) throws SQLException {
-                String sql = "INSERT INTO (id_pengampu, nidn, kode_mk, tahun_akademik, semester_akademik) VALUES (?, ?, ?, ?, ?)";
+                String sql = "INSERT INTO pengampu_matakuliah (id_pengampu, nidn, kode_mk, tahun_akademik, semester_akademik) VALUES (?, ?, ?, ?, ?)";
 
                 try (Connection conn = DatabaseConnection.getConnection();
                                 PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {

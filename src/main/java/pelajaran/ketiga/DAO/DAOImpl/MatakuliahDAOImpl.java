@@ -17,7 +17,7 @@ public class MatakuliahDAOImpl implements MatakuliahDAO {
 
     @Override
     public void inser(Matakuliah mk) throws SQLException {
-        String sql = "INSERT INTO (kode_mk, nama_mk, sks, semester, id_kategori, id_kurikulum) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO matakuliah (kode_mk, nama_mk, sks, semester, id_kategori, id_kurikulum) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
